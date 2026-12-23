@@ -174,7 +174,12 @@ app.get('/report/download', adminOnly, (req, res) => {
   res.download(FILE);
 });
 
-//app.listen(PORT, () => console.log(`Running at http://localhost:${PORT}\nReport: http://localhost:${PORT}/report.html  user: admin  password: ${PASSWORD}`));
+// Main website
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'publish', 'index.html'));
+});
+
+// Start server for Render
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
 });
