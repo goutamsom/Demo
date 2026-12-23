@@ -12,9 +12,29 @@ app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 const PASSWORD = process.env.ADMIN_PASSWORD || crypto.randomBytes(6).toString('hex');
 
 function adminOnly(req, res, next) {
-  const given = Buffer.from((req.headers.authorization || '').split(' ')[1] || '', 'base64').toString();
-  if (given === `admin:${PASSWORD}`) return next();
-  res.set('WWW-Authenticate', 'Basic realm="Leads"').status(401).send('Login required');
+  const auth = req.headers.authorization || '';
+
+  if (auth.startsWith('Basic ')) {
+    const decoded = Buffer.from(
+      auth.slice(6),
+      'base64'
+    ).toString('utf8');
+
+    const separator = decoded.indexOf(':');
+    const username = decoded.slice(0, separator);
+    const password = decoded.slice(separator + 1);
+
+    if (
+      separator !== -1 &&
+      username === 'admin' &&
+      password === PASSWORD
+    ) {
+      return next();
+    }
+  }
+
+  res.set('WWW-Authenticate', 'Basic realm="Leads"');
+  return res.status(401).send('Invalid username or password');
 }
 
 app.use('/report.html', adminOnly);
