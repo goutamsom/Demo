@@ -174,4 +174,7 @@ app.get('/report/download', adminOnly, (req, res) => {
   res.download(FILE);
 });
 
-app.listen(PORT, () => console.log(`Running at http://localhost:${PORT}\nReport: http://localhost:${PORT}/report.html  user: admin  password: ${PASSWORD}`));
+//app.listen(PORT, () => console.log(`Running at http://localhost:${PORT}\nReport: http://localhost:${PORT}/report.html  user: admin  password: ${PASSWORD}`));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'publish', 'index.html'));
+});
