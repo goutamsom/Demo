@@ -9,28 +9,35 @@ const PORT = process.env.PORT || 3000;
 const FILE = path.join(__dirname, 'data', 'leads.xlsx');
 
 app.use(express.urlencoded({ extended: false, limit: '10kb' }));
-const PASSWORD = process.env.ADMIN_PASSWORD || crypto.randomBytes(6).toString('hex');
+const PASSWORD = process.env.ADMIN_PASSWORD;
 
+if (!PASSWORD) {
+  throw new Error('ADMIN_PASSWORD is missing in Render Environment Variables');
+}
 function adminOnly(req, res, next) {
   const auth = req.headers.authorization || '';
 
-  if (auth.startsWith('Basic ')) {
-    const decoded = Buffer.from(
-      auth.slice(6),
-      'base64'
-    ).toString('utf8');
+  if (!auth.startsWith('Basic ')) {
+    res.set('WWW-Authenticate', 'Basic realm="Leads"');
+    return res.status(401).send('Login required');
+  }
 
+  try {
+    const decoded = Buffer.from(auth.slice(6), 'base64').toString('utf8');
     const separator = decoded.indexOf(':');
+
+    if (separator === -1) {
+      throw new Error('Invalid credentials');
+    }
+
     const username = decoded.slice(0, separator);
     const password = decoded.slice(separator + 1);
 
-    if (
-      separator !== -1 &&
-      username === 'admin' &&
-      password === PASSWORD
-    ) {
+    if (username === 'admin' && password === PASSWORD) {
       return next();
     }
+  } catch (err) {
+    console.error('Authentication parsing failed');
   }
 
   res.set('WWW-Authenticate', 'Basic realm="Leads"');
