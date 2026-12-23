@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Your Company</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-wrapper">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">Y</span>
+            Your Company
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a href="#callback" class="nav-btn">Get in Touch ↗</a>
+    </div>
+</header>
+
+<main>
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TO YOUR COMPANY</span>
+
+            <h1>
+                Let's Make Your
+                <span>Next Big Idea</span>
+                Happen.
+            </h1>
+
+            <p class="hero-description">
+                Have a project in mind? Tell us what you need.
+                Our experienced team is ready to understand your
+                requirements and help you move forward.
+            </p>
+
+            <div class="hero-points">
+                <div>✓ Personalised consultation</div>
+                <div>✓ Professional support</div>
+                <div>✓ Quick response from our team</div>
+            </div>
+
+            <div class="trust">
+                <div class="trust-icon">★</div>
+                <div>
+                    <strong>We're here to help</strong>
+                    <small>Your goals. Our commitment.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card" id="callback">
+            <div class="form-heading">
+                <span class="form-tag">LET'S CONNECT</span>
+                <h2>Request a Call Back</h2>
+                <p>Share your details and we'll get in touch.</p>
+            </div>
+
+            <form method="post" action="/register">
+
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                    maxlength="80"
+                    autocomplete="name">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                    maxlength="120"
+                    autocomplete="email">
+
+                <label for="mobile">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    required
+                    inputmode="numeric"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    title="Enter a valid 10-digit Indian mobile number"
+                    autocomplete="tel-national">
+
+                <button type="submit">
+                    Request a Call Back
+                    <span>→</span>
+                </button>
+
+                <p class="privacy">
+                    🔒 Your information is safe and secure with us.
+                </p>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<section class="bottom-section">
+    <div class="container bottom-grid">
+        <div>
+            <h3>Have a question?</h3>
+            <p>Our team is ready to help you find the right solution.</p>
+        </div>
+        <a href="contact.html">Contact Our Team →</a>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <p>© 2026 Your Company. All Rights Reserved.</p>
+        <p>Designed for a better business experience.</p>
+    </div>
+</footer>
+
+</body>
+</html>
