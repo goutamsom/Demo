@@ -7,8 +7,9 @@ const crypto = require('crypto');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const FILE = path.join(__dirname, 'data', 'leads.xlsx');
-
-app.use(express.urlencoded({ extended: false, limit: '10kb' }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+//app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 const PASSWORD = process.env.ADMIN_PASSWORD;
 
 if (!PASSWORD) {
